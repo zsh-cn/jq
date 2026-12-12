@@ -53,18 +53,25 @@ def main():
         import pygame
         from game import MilitaryChessGame
         from ui.menu import Menu
+        from config import DEFAULT_PORT
 
         pygame.init()
         saved_window_size = None
         menu = None
+        start_in_room = "--create-room" in sys.argv[1:]
 
         while True:
-            if menu is None:
-                menu = Menu(window_size=saved_window_size)
-            result = menu.run()
+            if start_in_room:
+                result = (True, 1, "0.0.0.0", DEFAULT_PORT)
+                start_in_room = False
+            else:
+                if menu is None:
+                    menu = Menu(window_size=saved_window_size)
+                result = menu.run()
             if result[0] is None:
                 break
-            saved_window_size = menu.screen.get_size()
+            if menu is not None:
+                saved_window_size = menu.screen.get_size()
             is_server, player, host, port = result[0], result[1], result[2], result[3]
 
             game = MilitaryChessGame(is_server=is_server, player=player, host=host, port=port,

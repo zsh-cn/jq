@@ -347,7 +347,7 @@ class Menu:
 
     def _start_game(self, is_server, player):
         if is_server and not is_admin():
-            if elevate_and_restart():
+            if elevate_and_restart(extra_args=["--create-room"]):
                 pygame.quit()
                 sys.exit(0)
             return
